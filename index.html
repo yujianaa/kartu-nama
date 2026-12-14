@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Nama - Tema Terang dan Gelap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="kotak">
+        <h1>Kartu Nama Devi Yuliana</h1>
+        <p>Peserta PKL · SMKN 1 Bukateja</p>
+        <p>Fokus: Linux · Bash · Git · HTML/CSS</p>
+
+        <p id="status-tema" aria-live="polite">Tema aktif sekarang: Terang</p>
+        <button id="tombol-tema" type="button" aria-pressed="false">
+            Ganti ke Gelap
+        </button>
+    </main>
+
+    <script>
+        const tombol = document.getElementById("tombol-tema");
+        const statusTema = document.getElementById("status-tema");
+
+        tombol.addEventListener("click", () => {
+            const modeGelap = document.body.classList.toggle("gelap");
+
+            statusTema.textContent = modeGelap
+                ? "Tema aktif sekarang: Gelap"
+                : "Tema aktif sekarang: Terang";
+            tombol.textContent = modeGelap ? "Ganti ke Terang" : "Ganti ke Gelap";
+            tombol.setAttribute("aria-pressed", String(modeGelap));
+        });
+    </script>
+</body>
+
+</html>
