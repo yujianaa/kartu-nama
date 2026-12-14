@@ -1,0 +1,43 @@
+:root {
+  --bg: #ffffff;
+  --teks: #1e293b;
+  --kartu: #f1f5f9;
+  --tombol-bg: #0f172a;
+  --tombol-teks: #ffffff;
+}
+
+body.gelap {
+  --bg: #0f172a;
+  --teks: #f8fafc;
+  --kartu: #1e293b;
+  --tombol-bg: #f8fafc;
+  --tombol-teks: #0f172a;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: sans-serif;
+  background-color: var(--bg);
+  color: var(--teks);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.kotak {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: var(--kartu);
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: var(--tombol-bg);
+  color: var(--tombol-teks);
+}

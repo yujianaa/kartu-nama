@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tema manual</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="kotak">
+        <h1>mode terang &amp; Gelap</h1>
+        <p id="status-tema">Tema aktif sekarang: Terang</p>
+        <button id="tombol-tema" type="button">Ganti ke Gelap</button>
+    </div>
+
+    <script>
+        const tombol = document.getElementById("tombol-tema");
+        const statusTema = document.getElementById("status-tema");
+
+        tombol.addEventListener("click", () => {
+            document.body.classList.toggle("gelap");
+            const modeGelap = document.body.classList.contains("gelap");
+
+            statusTema.textContent = modeGelap
+                ? "Tema aktif sekarang: Gelap"
+                : "Tema aktif sekarang: Terang";
+            tombol.textContent = modeGelap ? "Ganti ke Terang" : "Ganti ke Gelap";
+        });
+    </script>
+
+</body>
+
+</html>
