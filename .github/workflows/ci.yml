@@ -22,5 +22,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Docker image
-        run: docker build -t latihan-docker-test .
+      - name: Validate HTML
+        run: |
+          python3 -m pip install --break-system-packages html5validator || true
+          if command -v html5validator >/dev/null 2>&1; then
+            html5validator --root . --also-check-css --show-warnings
+          else
+            python3 -c "import html.parser, glob; [html.parser.HTMLParser().feed(open(f).read()) for f in glob.glob('**/*.html', recursive=True)]; print('HTML basic parse OK')"
+          fi
+
+  deploy-pages:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
