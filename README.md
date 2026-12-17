@@ -29,3 +29,4 @@ Konsep halaman kartu nama sederhana dengan HTML dan CSS, dikelola menggunakan Gi
 **Keahlian:** HTML/CSS, Git
 **Status:** Konsep
 **Keluaran:** Konsep halaman kartu nama responsif, dikelola dengan Git.
+Catatan alur: perubahan dikerjakan di branch terpisah sebelum di-merge ke main.
