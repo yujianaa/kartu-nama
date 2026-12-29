@@ -1,4 +1,3 @@
-cat << 'EOF' > .github/workflows/ci.yml
 name: CI
 
 on:
@@ -8,7 +7,7 @@ on:
     branches: [feat/halaman-profil]
 
 jobs:
-  checks:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,4 +30,3 @@ jobs:
 
       - name: Cek tipe TypeScript
         run: npx --no-install tsc --noEmit --target ES2022 --moduleResolution bundler keahlian.ts
-EOF
