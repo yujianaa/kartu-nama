@@ -1,39 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kartu Nama - Tema Terang dan Gelap</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-    <main class="kotak">
-        <h1>Kartu Nama Devi Yuliana</h1>
-        <p>Peserta PKL · SMKN 1 Bukateja</p>
-        <p>Fokus: Linux · Bash · Git · HTML/CSS</p>
-
-        <p id="status-tema" aria-live="polite">Tema aktif sekarang: Terang</p>
-        <button id="tombol-tema" type="button" aria-pressed="false">
-            Ganti ke Gelap
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profil — Devi Yuliana</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#kontak">Kontak</a>
+        <button id="toggle-tema" type="button" aria-pressed="false">
+          Mode Gelap
         </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tentang">
+        <h1>Devi Yuliana</h1>
+        <p>
+          Siswa Rekayasa Perangkat Lunak (RPL) dan peserta PKL Software
+          Engineering.
+        </p>
+      </section>
+
+      <section id="keahlian">
+        <h2>Keahlian</h2>
+        <ul id="daftar-keahlian" aria-live="polite"></ul>
+      </section>
+
+      <section id="kontak">
+        <h2>Kontak</h2>
+        <form id="form-kontak">
+          <div>
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" type="text" required maxlength="80" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxlength="120"
+            />
+          </div>
+          <div>
+            <label for="pesan">Pesan</label>
+            <textarea
+              id="pesan"
+              name="pesan"
+              required
+              maxlength="500"
+            ></textarea>
+          </div>
+          <button type="submit">Kirim</button>
+        </form>
+      </section>
     </main>
 
-    <script>
-        const tombol = document.getElementById("tombol-tema");
-        const statusTema = document.getElementById("status-tema");
-
-        tombol.addEventListener("click", () => {
-            const modeGelap = document.body.classList.toggle("gelap");
-
-            statusTema.textContent = modeGelap
-                ? "Tema aktif sekarang: Gelap"
-                : "Tema aktif sekarang: Terang";
-            tombol.textContent = modeGelap ? "Ganti ke Terang" : "Ganti ke Gelap";
-            tombol.setAttribute("aria-pressed", String(modeGelap));
-        });
-    </script>
-</body>
-
+    <footer>
+      <p>&copy; 2026 Devi Yuliana</p>
+    </footer>
+  </body>
 </html>
