@@ -1,3 +1,4 @@
+cat << 'EOF' > .github/workflows/ci.yml
 name: CI
 
 on:
@@ -16,7 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -30,3 +31,4 @@ jobs:
 
       - name: Cek tipe TypeScript
         run: npx --no-install tsc --noEmit --target ES2022 --moduleResolution bundler keahlian.ts
+EOF
